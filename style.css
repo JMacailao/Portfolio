@@ -114,11 +114,13 @@ ul { list-style: none; }
   text-align: left; font: inherit; color: inherit; cursor: pointer;
   background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 20px; transition: border-color .2s, box-shadow .2s;
+  display: flex; flex-direction: column; justify-content: flex-start;
 }
 .project-card:hover { border-color: #c5cad3; }
 .project-card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .project-card h3 { font-size: 17px; margin-bottom: 2px; }
-.project-card .domain { color: var(--muted); font-size: 13px; word-break: break-all; }
+.project-card .desc { color: var(--muted); font-size: 14px; margin: 6px 0 8px; line-height: 1.5; }
+.project-card .domain { color: var(--accent); font-size: 13px; font-weight: 500; word-break: break-all; }
 .project-card .tags { margin-top: 14px; gap: 6px; }
 .project-card .tags li { padding: 2px 10px; font-size: 12px; background: var(--bg-alt); }
 
@@ -143,6 +145,7 @@ ul { list-style: none; }
   gap: 10px; padding: 24px; text-align: center; background: var(--bg-alt); color: var(--muted);
 }
 .preview-message strong { color: var(--text); font-size: 18px; }
+.preview-message p { max-width: 52ch; }
 .preview-message .btn { margin-top: 10px; }
 [hidden] { display: none !important; }
 
