@@ -128,6 +128,26 @@ document.getElementById("aiList").innerHTML = AI_TOOLS.map((tool) => {
     </li>`;
 }).join("");
 
+/* Quote form: opens the visitor's email app with the request filled in */
+const CONTACT_EMAIL = "jeremiahmacailao110102@gmail.com";
+document.getElementById("quoteForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const data = new FormData(e.target);
+  const subject = "Project inquiry: " + data.get("type") + " (" + data.get("name") + ")";
+  const body = [
+    "Name: " + data.get("name"),
+    "Business or school: " + (data.get("business") || "-"),
+    "Project type: " + data.get("type"),
+    "Budget: " + (data.get("budget") || "-"),
+    "",
+    data.get("details"),
+  ].join("\n");
+  window.location.href =
+    "mailto:" + CONTACT_EMAIL +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+});
+
 /* Projects */
 const grid = document.getElementById("projectGrid");
 grid.innerHTML = PROJECTS.map(
