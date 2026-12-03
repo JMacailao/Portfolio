@@ -7,40 +7,44 @@
            Use this for sites that can't be shown in the preview.
    ========================================================= */
 const PROJECTS = [
-  { title: "AcadLink", url: "http://www.acadlink.online/", tags: ["Web App"] },
   {
-    title: "My Personal Website",
-    url: "https://example.com",
-    tags: ["HTML", "CSS", "JS"],
+    title: "AcadLink Grading System",
+    url: "http://www.acadlink.online/",
+    tags: ["JavaScript", "Firebase", "Supabase", "Tailwind"],
   },
   {
-    title: "Landing Page",
-    url: "https://developer.mozilla.org",
-    tags: ["Responsive", "UI"],
-  },
-  {
-    title: "CSE Reviewer",
-    url: "https://jmacailao.github.io/CSE_Game/",
-    tags: ["Responsive", "UI"],
-  },
-  {
-    title: "Delevieres Report",
-    url: "https://jmacailao.github.io/LGMC-Deleviries/",
-    tags: ["Responsive", "UI"],
-  },
-  {
-    title: "School Information System",
+    title: "AcadLink School Information System",
     url: "https://acadlink.wuaze.com/",
-    tags: ["Responsive", "UI"],
+    tags: ["PHP", "MySQL", "JavaScript"],
   },
   {
-    title: "Face Book Page Monitoring System",
+    title: "AcadLink Website",
+    url: "https://www.acadlink.site/",
+    tags: ["HTML", "CSS", "JavaScript"],
+  },
+  {
+    title: "LGMC Deliveries Report",
+    url: "https://jmacailao.github.io/LGMC-Deleviries/",
+    tags: ["JavaScript", "Node.js", "SQL Server"],
+  },
+  {
+    title: "Civil Service Exam Reviewer",
+    url: "https://jmacailao.github.io/CSE_Game/",
+    tags: ["HTML", "CSS", "JavaScript"],
+  },
+  {
+    title: "Trending.ph Storefront",
+    url: "https://trendingph.com/",
+    tags: ["HTML", "JavaScript", "Firebase"],
+  },
+  {
+    title: "Facebook Page Monitoring System",
     url: "https://pagemonitoringsystem.site.je/",
-    tags: ["Responsive", "UI"],
+    tags: ["Web App"],
   },
 ];
 
-/*   https://acadlink.wuaze.com/=========================================================
+/* =========================================================
    EDIT YOUR AI TOOLS HERE
    level : 0 to 100
    uses  : what you use it for
