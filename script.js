@@ -127,6 +127,23 @@ function escapeHtml(text) {
 /* Footer year */
 document.getElementById("year").textContent = new Date().getFullYear();
 
+/* Dark mode toggle */
+const themeToggle = document.getElementById("themeToggle");
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  themeToggle.setAttribute(
+    "aria-label",
+    theme === "dark" ? "Switch to light mode" : "Switch to dark mode",
+  );
+}
+applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+themeToggle.addEventListener("click", () => {
+  const next =
+    document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  localStorage.setItem("theme", next);
+  applyTheme(next);
+});
+
 /* Mobile menu */
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
