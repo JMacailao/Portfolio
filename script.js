@@ -52,6 +52,16 @@ const PROJECTS = [
     database: ["Firebase Firestore"],
     stack: ["Firebase Auth", "Vercel"],
   },
+  {
+    title: "LGMC Deliveries Report",
+    category: "Healthcare",
+    description:
+      "Delivery report tool for a hospital, connected to its ERP database through a small local server.",
+    url: "https://jmacailao.github.io/LGMC-Deleviries/",
+    languages: ["JavaScript", "SQL", "HTML", "CSS"],
+    database: ["Microsoft SQL Server"],
+    stack: ["Node.js", "Express", "GitHub Pages"],
+  },
 ];
 
 /* Filter buttons above the projects: label + text to look for in "database" */
@@ -60,6 +70,7 @@ const DB_FILTERS = [
   { label: "MySQL", match: "MySQL" },
   { label: "Supabase / PostgreSQL", match: "PostgreSQL" },
   { label: "Firebase", match: "Firebase" },
+  { label: "SQL Server", match: "SQL Server" },
 ];
 
 /* =========================================================
