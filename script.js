@@ -13,112 +13,44 @@
    ========================================================= */
 const PROJECTS = [
   {
-    title: "AcadLink School Information & Grading System",
-    category: "Education",
-    description:
-      "Full school system: enrollment, student and teacher accounts, payment plans, accounting, grading and parent / student portals.",
-    url: "https://acadlink.wuaze.com/",
-    repo: "https://github.com/JMacailao/acadlink",
-    languages: ["PHP", "JavaScript", "SQL", "HTML", "CSS"],
-    database: ["MySQL / MariaDB"],
-    stack: ["PDO", "Apache", "phpMyAdmin"],
-  },
-  {
     title: "AvilonX Race Clocking",
     category: "Sports & clubs",
     description:
       "Pigeon race clocking for clubs: members, bird bonding with RFID tags and stickers, race entries, clocking by phone NFC or loft readers, and public results.",
-    url: "https://github.com/JMacailao/Avilonx",
-    repo: "https://github.com/JMacailao/Avilonx",
+    url: "https://www.avilonx.site/",
     languages: ["PHP", "JavaScript", "Dart", "SQL", "C++ (ESP32)"],
     database: ["MySQL / MariaDB", "Supabase (PostgreSQL)"],
     stack: ["Flutter", "REST API", "RFID / NFC", "PWA"],
   },
   {
-    title: "POS System",
-    category: "Retail",
+    title: "AcadLink Website",
+    category: "Education",
     description:
-      "Point of sale with products, stock, sales, expenses, users and an audit log, sales charts, and an Android app.",
-    url: "https://github.com/JMacailao/Point-Of-sale-",
-    repo: "https://github.com/JMacailao/Point-Of-sale-",
-    languages: ["JavaScript", "Java", "SQL", "HTML", "CSS"],
-    database: ["Supabase (PostgreSQL)"],
-    stack: ["Firebase Auth", "Supabase Storage", "Row Level Security", "Chart.js", "Android"],
-  },
-  {
-    title: "IT Department Schedule Maker",
-    category: "Healthcare",
-    description:
-      "Printable staff-by-date schedule for a hospital IT department, with logins and shared online data.",
-    url: "https://github.com/JMacailao/JeremiahScheduler",
-    repo: "https://github.com/JMacailao/JeremiahScheduler",
-    languages: ["JavaScript", "HTML", "CSS"],
-    database: ["Firebase Firestore"],
-    stack: ["Firebase Auth"],
+      "Website for the AcadLink school platform with light and dark mode, animations and an inquiry form.",
+    url: "https://www.acadlink.site/",
+    languages: ["HTML", "CSS", "JavaScript"],
+    database: [],
+    stack: ["GitHub Pages", "SEO"],
   },
   {
     title: "AcadLink Grading System",
     category: "Education",
     description:
       "College grading system with audit trail, backup and restore, and records kept in Firebase, Supabase or Google Sheets. Installable on phones.",
-    url: "http://www.acadlink.online/",
-    repo: "https://github.com/JMacailao/LunaGocoMedicalCenterGradingSystem",
+    url: "https://www.acadlink.online/",
     languages: ["JavaScript", "HTML", "CSS", "Google Apps Script"],
     database: ["Firebase Firestore", "Supabase (PostgreSQL)", "Google Sheets"],
     stack: ["Bootstrap 5", "Tailwind CSS", "PWA", "Vercel"],
   },
   {
-    title: "AcadLink Website",
-    category: "Marketing site",
-    description:
-      "Marketing website for AcadLink with light and dark mode, animations and an inquiry form.",
-    url: "https://www.acadlink.site/",
-    repo: "https://github.com/JMacailao/ACADLINK_WEBSITE",
-    languages: ["HTML", "CSS", "JavaScript"],
-    database: [],
-    stack: ["GitHub Pages", "SEO"],
-  },
-  {
-    title: "LGMC Deliveries Report",
+    title: "IT Department Schedule Maker",
     category: "Healthcare",
     description:
-      "Delivery report tool for a hospital, connected to its ERP database through a small local server.",
-    url: "https://jmacailao.github.io/LGMC-Deleviries/",
-    repo: "https://github.com/JMacailao/LGMC-Deleviries",
-    languages: ["JavaScript", "SQL", "HTML", "CSS"],
-    database: ["Microsoft SQL Server"],
-    stack: ["Node.js", "Express"],
-  },
-  {
-    title: "Civil Service Exam Reviewer",
-    category: "Education",
-    description:
-      "Practice quiz and mock exam to help people prepare for the Civil Service Exam.",
-    url: "https://jmacailao.github.io/CSE_Game/",
-    repo: "https://github.com/JMacailao/CSE_Game",
-    languages: ["JavaScript", "HTML", "CSS", "Python"],
+      "Printable staff-by-date schedule for a hospital IT department, with logins and shared online data.",
+    url: "https://itsched.vercel.app/",
+    languages: ["JavaScript", "HTML", "CSS"],
     database: ["Firebase Firestore"],
-    stack: ["Firebase Auth", "PWA"],
-  },
-  {
-    title: "Trending.ph Storefront",
-    category: "E-commerce",
-    description: "Online store front with an admin dashboard for products.",
-    url: "https://trendingph.com/",
-    repo: "https://github.com/JMacailao/my-storefront",
-    languages: ["HTML", "JavaScript"],
-    database: ["Firebase Realtime Database"],
-    stack: [],
-  },
-  {
-    title: "Facebook Page Monitoring System",
-    category: "Monitoring",
-    description: "Tracks and monitors Facebook page activity.",
-    url: "https://pagemonitoringsystem.site.je/",
-    // TODO: add the languages and database this system uses
-    languages: [],
-    database: null,
-    stack: [],
+    stack: ["Firebase Auth", "Vercel"],
   },
 ];
 
@@ -128,7 +60,6 @@ const DB_FILTERS = [
   { label: "MySQL", match: "MySQL" },
   { label: "Supabase / PostgreSQL", match: "PostgreSQL" },
   { label: "Firebase", match: "Firebase" },
-  { label: "SQL Server", match: "SQL Server" },
 ];
 
 /* =========================================================
