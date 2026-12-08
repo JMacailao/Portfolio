@@ -3,142 +3,128 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jeremiah Macailao | Freelance Web Developer</title>
+    <title>Jeremiah Macailao | Full-Stack Web Developer</title>
     <meta
       name="description"
-      content="Jeremiah Macailao, freelance web developer. Websites, school systems, POS and custom web apps for small businesses, schools and organizations. Get a free quote."
+      content="Jeremiah Macailao, full-stack web developer. School systems, POS, dashboards and business websites built with PHP, JavaScript, MySQL, Supabase and Firebase. Available for freelance projects and full-time roles."
     />
+    <meta property="og:title" content="Jeremiah Macailao | Full-Stack Web Developer" />
+    <meta
+      property="og:description"
+      content="Web systems used by a school, a hospital and businesses. Available for freelance projects and full-time roles."
+    />
+    <meta property="og:image" content="jeremiah.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <!-- NAVIGATION -->
     <header class="nav">
       <div class="container nav-inner">
-        <a href="#home" class="logo">Jeremiah</a>
+        <a href="#home" class="logo"
+          ><span class="logo-mark">JM</span> Jeremiah Macailao</a
+        >
         <button
           class="menu-btn"
           id="menuBtn"
           aria-label="Open menu"
           aria-expanded="false"
+          aria-controls="navLinks"
         >
           <span></span><span></span><span></span>
         </button>
         <nav class="nav-links" id="navLinks">
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
           <a href="#services">Services</a>
-          <a href="#projects">Work</a>
-          <a href="#process">How it works</a>
           <a href="#about">About</a>
-          <a href="#contact" class="nav-cta">Get a quote</a>
+          <a href="#contact" class="nav-cta">Hire me</a>
         </nav>
       </div>
     </header>
 
-    <main>
+    <main id="main">
       <!-- HERO -->
       <section class="hero" id="home">
         <div class="container hero-inner">
           <div class="hero-text">
             <p class="eyebrow">
-              <span class="status-dot"></span> Freelance Web Developer &middot;
-              Available for new projects
+              <span class="status-dot" aria-hidden="true"></span>
+              Available for freelance projects &amp; full-time roles
             </p>
-            <h1>Websites and systems that help your business run.</h1>
+            <h1>
+              Full-stack web developer building systems people use
+              <em>every day</em>.
+            </h1>
             <p class="hero-sub">
-              I'm Jeremiah. I build websites, school systems, POS and custom web
-              apps for small businesses, schools and organizations, from the
-              first plan to the day it goes live.
+              I'm Jeremiah Macailao. I design, build and launch school
+              information systems, point-of-sale apps, dashboards and business
+              websites, from the database to the screen your staff uses.
             </p>
             <div class="hero-buttons">
-              <a href="#contact" class="btn btn-primary">Get a free quote</a>
-              <a href="#projects" class="btn btn-outline">See my work</a>
+              <a href="#projects" class="btn btn-primary">View my projects</a>
+              <a href="#contact" class="btn btn-outline">Contact me</a>
             </div>
+            <dl class="hero-stack">
+              <div>
+                <dt>Languages</dt>
+                <dd>PHP &middot; JavaScript &middot; SQL &middot; Dart &middot; Java</dd>
+              </div>
+              <div>
+                <dt>Databases</dt>
+                <dd>MySQL &middot; PostgreSQL (Supabase) &middot; Firebase &middot; SQL Server</dd>
+              </div>
+            </dl>
           </div>
-          <div class="hero-photo">
+          <div class="hero-card">
             <img
               src="jeremiah.jpg"
-              alt="Portrait of Jeremiah"
+              alt="Portrait of Jeremiah Macailao"
               width="400"
               height="400"
             />
+            <div class="hero-card-body">
+              <p class="hero-card-name">Jeremiah Macailao</p>
+              <p class="hero-card-role">Full-Stack Web Developer</p>
+              <ul class="hero-card-list">
+                <li><span>Open to</span>Freelance, full-time, remote</li>
+                <li><span>Focus</span>Web systems &amp; databases</li>
+                <li><span>Background</span>IT support &amp; troubleshooting</li>
+              </ul>
+            </div>
           </div>
         </div>
-      </section>
-
-      <!-- SERVICES -->
-      <section class="section section-alt" id="services">
         <div class="container">
-          <h2 class="section-title">What I can build for you</h2>
-          <p class="section-intro">
-            Every project gets a fixed quote before work starts, so you know
-            the cost up front.
-          </p>
-          <div class="service-grid">
-            <article class="service-card">
-              <h3>Business websites</h3>
-              <p>
-                A fast, mobile-friendly site that shows your products or
-                services and brings in inquiries through a contact form.
-              </p>
-              <p class="service-example">Example: AcadLink website</p>
-            </article>
-            <article class="service-card">
-              <h3>School management systems</h3>
-              <p>
-                Enrollment, student records, grading, payments and portals for
-                teachers, students and parents.
-              </p>
-              <p class="service-example">Example: AcadLink SIS &amp; Grading</p>
-            </article>
-            <article class="service-card">
-              <h3>POS &amp; inventory</h3>
-              <p>
-                Point of sale, stock tracking, sales reports and credit
-                accounts for stores, canteens and restaurants.
-              </p>
-              <p class="service-example">Example: Campus Canteen POS</p>
-            </article>
-            <article class="service-card">
-              <h3>Custom web apps &amp; dashboards</h3>
-              <p>
-                Tools built around how you work: scheduling, delivery
-                reports, records, certificates, monitoring.
-              </p>
-              <p class="service-example">Example: LGMC Deliveries Report</p>
-            </article>
-            <article class="service-card">
-              <h3>Online stores</h3>
-              <p>
-                A storefront for your products with an admin dashboard to
-                manage items and orders.
-              </p>
-              <p class="service-example">Example: Trending.ph</p>
-            </article>
-            <article class="service-card">
-              <h3>Fixes, updates &amp; hosting</h3>
-              <p>
-                Updates to an existing site, bug fixes, and setting up your
-                domain, hosting and database.
-              </p>
-              <p class="service-example">PHP, Firebase, Supabase, GitHub Pages</p>
-            </article>
-          </div>
+          <ul class="stats-strip">
+            <li><strong>15+</strong><span>Projects built</span></li>
+            <li><strong>7</strong><span>Live websites</span></li>
+            <li><strong>5</strong><span>Database systems used</span></li>
+            <li><strong>3</strong><span>Sectors: education, healthcare, retail</span></li>
+          </ul>
         </div>
       </section>
 
       <!-- PROJECTS -->
       <section class="section" id="projects">
         <div class="container">
-          <h2 class="section-title">Recent work</h2>
-          <p class="section-intro">
-            Real systems used by a school, a hospital and businesses. Select a
-            project to preview it below.
-          </p>
+          <div class="section-head">
+            <p class="kicker">Selected work</p>
+            <h2 class="section-title">Projects &amp; systems</h2>
+            <p class="section-intro">
+              Real systems used by a school, a hospital and businesses. Each
+              project lists the languages and the database it is built on.
+            </p>
+          </div>
+
+          <!-- Filter buttons, filled from script.js -->
+          <div class="filters" id="filters" role="group" aria-label="Filter projects by database"></div>
 
           <!-- Filled from the PROJECTS list in script.js -->
           <div class="project-grid" id="projectGrid"></div>
@@ -146,7 +132,7 @@
           <!-- Preview -->
           <div class="preview" id="preview">
             <div class="preview-bar">
-              <span class="preview-dots"><i></i><i></i><i></i></span>
+              <span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="preview-url" id="previewUrl"></span>
               <a
                 class="preview-open"
@@ -155,15 +141,6 @@
                 target="_blank"
                 rel="noopener"
                 >Open site &#8599;</a
-              >
-              <a
-                class="preview-open"
-                id="previewCode"
-                href="#"
-                target="_blank"
-                rel="noopener"
-                hidden
-                >Code &#8599;</a
               >
             </div>
             <div class="preview-body">
@@ -192,94 +169,63 @@
         </div>
       </section>
 
-      <!-- PROCESS -->
-      <section class="section section-alt" id="process">
-        <div class="container">
-          <h2 class="section-title">How it works</h2>
-          <ol class="process">
-            <li>
-              <span class="step">1</span>
-              <h3>Tell me what you need</h3>
-              <p>Send a message about your business and what the website or system should do.</p>
-            </li>
-            <li>
-              <span class="step">2</span>
-              <h3>Get a free quote</h3>
-              <p>I reply with a plan, a fixed price and a timeline. No work starts until you agree.</p>
-            </li>
-            <li>
-              <span class="step">3</span>
-              <h3>Build &amp; review</h3>
-              <p>You see progress as I build and can ask for changes along the way.</p>
-            </li>
-            <li>
-              <span class="step">4</span>
-              <h3>Launch &amp; handover</h3>
-              <p>I put it online, show you how to use it, and stay available for updates.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- ABOUT -->
-      <section class="section" id="about">
-        <div class="container">
-          <h2 class="section-title">About me</h2>
-          <div class="about-grid">
-            <div class="about-text">
-              <p>
-                I'm an IT professional and web developer with a background in
-                IT support and troubleshooting. I've built systems that people
-                use every day: a school information and grading system, a
-                hospital canteen POS and delivery reports, church records, and
-                a race clocking platform.
-              </p>
-              <p>
-                I keep things simple for clients: clear communication, a fixed
-                quote, and software that is easy for your staff to use.
-              </p>
-            </div>
-            <div class="stats">
-              <div class="stat">
-                <strong>15+</strong><span>Projects built</span>
-              </div>
-              <div class="stat">
-                <strong>7</strong><span>Live websites</span>
-              </div>
-              <div class="stat">
-                <strong>1+</strong><span>Years of coding</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SKILLS + AI TOOLS -->
+      <!-- SKILLS -->
       <section class="section section-alt" id="skills">
         <div class="container">
-          <h2 class="section-title">Tools I work with</h2>
-          <div class="skills-grid">
-            <div>
-              <h3 class="sub-title">Technical skills</h3>
+          <div class="section-head">
+            <p class="kicker">Technical skills</p>
+            <h2 class="section-title">Languages, databases &amp; tools</h2>
+          </div>
+          <div class="skill-groups">
+            <div class="skill-group">
+              <h3>Programming languages</h3>
               <ul class="tags">
+                <li>PHP</li>
+                <li>JavaScript</li>
+                <li>SQL</li>
                 <li>HTML5</li>
                 <li>CSS3</li>
-                <li>JavaScript</li>
-                <li>PHP</li>
+                <li>Dart</li>
+                <li>Java</li>
+                <li>Python</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Databases</h3>
+              <ul class="tags">
+                <li>MySQL / MariaDB</li>
+                <li>PostgreSQL (Supabase)</li>
+                <li>Firebase Firestore</li>
+                <li>Firebase Realtime DB</li>
+                <li>Microsoft SQL Server</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Frameworks &amp; libraries</h3>
+              <ul class="tags">
                 <li>React</li>
                 <li>Node.js</li>
+                <li>Express</li>
                 <li>Flutter</li>
                 <li>Tailwind CSS</li>
                 <li>Bootstrap</li>
-                <li>MySQL</li>
-                <li>SQL Server</li>
-                <li>Supabase</li>
-                <li>Firebase</li>
-                <li>GitHub</li>
+                <li>Chart.js</li>
               </ul>
             </div>
-            <div>
-              <h3 class="sub-title">AI tools</h3>
+            <div class="skill-group">
+              <h3>Platforms &amp; tools</h3>
+              <ul class="tags">
+                <li>Git &amp; GitHub</li>
+                <li>GitHub Pages</li>
+                <li>Vercel</li>
+                <li>XAMPP</li>
+                <li>phpMyAdmin</li>
+                <li>Firebase Auth</li>
+                <li>Android Studio</li>
+              </ul>
+            </div>
+            <div class="skill-group skill-group-wide">
+              <h3>AI tools I use at work</h3>
               <!-- Filled from the AI_TOOLS list in script.js -->
               <ul class="ai-list" id="aiList"></ul>
             </div>
@@ -287,14 +233,135 @@
         </div>
       </section>
 
+      <!-- SERVICES -->
+      <section class="section" id="services">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">For clients</p>
+            <h2 class="section-title">Freelance services</h2>
+            <p class="section-intro">
+              Every project gets a fixed quote before work starts, so you know
+              the cost up front.
+            </p>
+          </div>
+          <div class="service-grid">
+            <article class="service-card">
+              <span class="service-num">01</span>
+              <h3>School management systems</h3>
+              <p>Enrollment, student records, grading, payments and portals for teachers, students and parents.</p>
+              <p class="service-tech">PHP &middot; MySQL</p>
+            </article>
+            <article class="service-card">
+              <span class="service-num">02</span>
+              <h3>POS &amp; inventory</h3>
+              <p>Point of sale, stock tracking, sales reports and user roles for stores, canteens and restaurants.</p>
+              <p class="service-tech">JavaScript &middot; Supabase (PostgreSQL)</p>
+            </article>
+            <article class="service-card">
+              <span class="service-num">03</span>
+              <h3>Custom web apps &amp; dashboards</h3>
+              <p>Tools built around how you work: scheduling, delivery reports, records, monitoring.</p>
+              <p class="service-tech">JavaScript &middot; Node.js &middot; Firebase / SQL Server</p>
+            </article>
+            <article class="service-card">
+              <span class="service-num">04</span>
+              <h3>Business websites</h3>
+              <p>A fast, mobile-friendly site that shows your products or services and brings in inquiries.</p>
+              <p class="service-tech">HTML &middot; CSS &middot; JavaScript</p>
+            </article>
+            <article class="service-card">
+              <span class="service-num">05</span>
+              <h3>Online stores</h3>
+              <p>A storefront for your products with an admin dashboard to manage items and orders.</p>
+              <p class="service-tech">JavaScript &middot; Firebase</p>
+            </article>
+            <article class="service-card">
+              <span class="service-num">06</span>
+              <h3>Fixes, updates &amp; hosting</h3>
+              <p>Bug fixes and updates to an existing site, plus domain, hosting and database setup.</p>
+              <p class="service-tech">PHP &middot; MySQL &middot; Supabase &middot; Firebase</p>
+            </article>
+          </div>
+
+          <ol class="process" aria-label="How a freelance project works">
+            <li><span class="step">1</span><div><h3>Tell me what you need</h3><p>Describe your business and what the system should do.</p></div></li>
+            <li><span class="step">2</span><div><h3>Get a fixed quote</h3><p>A plan, a price and a timeline. No work starts until you agree.</p></div></li>
+            <li><span class="step">3</span><div><h3>Build &amp; review</h3><p>You see progress as I build and can ask for changes.</p></div></li>
+            <li><span class="step">4</span><div><h3>Launch &amp; support</h3><p>I put it online, train your staff and stay available.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="section section-alt" id="about">
+        <div class="container about-grid">
+          <div>
+            <p class="kicker">About</p>
+            <h2 class="section-title">Developer with an IT support background</h2>
+            <div class="about-text">
+              <p>
+                I'm a full-stack web developer who started in IT support and
+                troubleshooting. That background shapes how I build: I write
+                software that is easy for staff to use and easy to keep
+                running.
+              </p>
+              <p>
+                My systems are in daily use: a school information and grading
+                system, a hospital canteen POS and delivery reports linked to
+                the hospital's SQL Server ERP, an IT department scheduler, and a
+                race clocking platform with RFID and NFC.
+              </p>
+            </div>
+          </div>
+          <div class="about-cards">
+            <div class="about-card">
+              <h3>For employers</h3>
+              <ul class="check-list">
+                <li>Builds complete systems: database design, back end and front end</li>
+                <li>Comfortable with both SQL (MySQL, PostgreSQL, SQL Server) and NoSQL (Firebase)</li>
+                <li>Writes documentation, install guides and tests</li>
+                <li>Hands-on IT support experience</li>
+              </ul>
+            </div>
+            <div class="about-card">
+              <h3>Roles I'm open to</h3>
+              <ul class="tags">
+                <li>Full-Stack Developer</li>
+                <li>Web Developer</li>
+                <li>PHP Developer</li>
+                <li>Front-End Developer</li>
+                <li>IT Support / Systems</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- CONTACT -->
       <section class="section" id="contact">
-        <div class="container contact">
-          <h2 class="section-title">Get a free quote</h2>
-          <p class="section-intro">
-            Tell me about your project. I'll reply with a plan, a price and a
-            timeline.
-          </p>
+        <div class="container contact-grid">
+          <div class="contact-info">
+            <p class="kicker">Contact</p>
+            <h2 class="section-title">Let's work together</h2>
+            <p class="section-intro">
+              Hiring for a role, or have a project in mind? Send a message and
+              I'll reply as soon as I can.
+            </p>
+            <ul class="contact-list">
+              <li>
+                <span>Email</span>
+                <a href="mailto:jeremiahmacailao110102@gmail.com">jeremiahmacailao110102@gmail.com</a>
+              </li>
+              <li>
+                <span>GitHub</span>
+                <a href="https://github.com/JMacailao" target="_blank" rel="noopener">github.com/JMacailao</a>
+              </li>
+              <li>
+                <span>LinkedIn</span>
+                <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn profile</a>
+              </li>
+            </ul>
+          </div>
           <form class="quote-form" id="quoteForm">
             <div class="form-row">
               <label>
@@ -302,60 +369,53 @@
                 <input type="text" name="name" required autocomplete="name" />
               </label>
               <label>
-                Business or school
+                Company, school or business
                 <input type="text" name="business" autocomplete="organization" />
               </label>
             </div>
             <div class="form-row">
               <label>
-                What do you need?
+                I'm reaching out about
                 <select name="type" required>
                   <option value="">Choose one</option>
-                  <option>Business website</option>
-                  <option>School management system</option>
-                  <option>POS &amp; inventory</option>
-                  <option>Custom web app or dashboard</option>
-                  <option>Online store</option>
-                  <option>Fixes, updates or hosting</option>
+                  <optgroup label="Hiring">
+                    <option>Job opportunity (full-time)</option>
+                    <option>Job opportunity (part-time / contract)</option>
+                  </optgroup>
+                  <optgroup label="Freelance project">
+                    <option>School management system</option>
+                    <option>POS &amp; inventory</option>
+                    <option>Custom web app or dashboard</option>
+                    <option>Business website</option>
+                    <option>Online store</option>
+                    <option>Fixes, updates or hosting</option>
+                  </optgroup>
                   <option>Something else</option>
                 </select>
               </label>
               <label>
-                Budget (optional)
+                Budget or salary range (optional)
                 <input type="text" name="budget" placeholder="e.g. PHP 10,000" />
               </label>
             </div>
             <label>
-              Project details
+              Message
               <textarea name="details" rows="5" required
-                placeholder="What should it do? Do you have a deadline?"></textarea>
+                placeholder="Tell me about the role or project, and any deadline."></textarea>
             </label>
-            <button type="submit" class="btn btn-primary">Send my request</button>
+            <button type="submit" class="btn btn-primary">Send message</button>
             <p class="form-note">
-              This opens your email app with your message filled in. You can
-              also email me directly at
-              <a href="mailto:jeremiahmacailao110102@gmail.com">jeremiahmacailao110102@gmail.com</a>.
+              This opens your email app with your message filled in.
             </p>
           </form>
-          <ul class="socials">
-            <li>
-              <a href="https://github.com/JMacailao" target="_blank" rel="noopener"
-                >GitHub</a
-              >
-            </li>
-            <li>
-              <a href="https://linkedin.com/" target="_blank" rel="noopener"
-                >LinkedIn</a
-              >
-            </li>
-          </ul>
         </div>
       </section>
     </main>
 
     <footer class="footer">
-      <div class="container">
-        <p>&copy; <span id="year"></span> Jeremiah. All rights reserved.</p>
+      <div class="container footer-inner">
+        <p>&copy; <span id="year"></span> Jeremiah Macailao</p>
+        <p>Full-Stack Web Developer &middot; Freelance &amp; full-time</p>
       </div>
     </footer>
 
