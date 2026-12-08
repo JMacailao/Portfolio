@@ -58,7 +58,7 @@ const PROJECTS = [
     description:
       "Delivery report tool for a hospital, connected to its ERP database through a small local server.",
     url: "https://jmacailao.github.io/LGMC-Deleviries/",
-    languages: ["JavaScript", "SQL", "HTML", "CSS"],
+    languages: ["JavaScript", "SQL (T-SQL)", "HTML", "CSS"],
     database: ["Microsoft SQL Server"],
     stack: ["Node.js", "Express", "GitHub Pages"],
   },
