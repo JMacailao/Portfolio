@@ -86,7 +86,7 @@ const PROJECTS = [
 const STACK = [
   { group: "Frontend", items: ["JavaScript", "HTML", "CSS", "React", "Tailwind CSS", "Bootstrap"] },
   { group: "Backend & Data", items: ["PHP", "Node.js", "Express", "ASP.NET Core", "REST API", "MySQL", "SQL Server", "PostgreSQL", "Supabase", "Firebase"] },
-  { group: "Mobile", items: ["Flutter", "Dart", "Capacitor"] },
+  { group: "Mobile", items: ["Flutter", "Dart"] },
   { group: "Tools & AI", items: ["Git", "GitHub", "Vercel", "XAMPP", "AutoCAD", "Claude", "ChatGPT", "Gemini"] },
 ];
 
