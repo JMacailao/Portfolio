@@ -18,7 +18,8 @@
     <script>
       // Apply the saved theme before the page paints
       try {
-        if (localStorage.getItem("theme") === "dark")
+        var saved = localStorage.getItem("theme");
+        if (saved === "dark" || (!saved && matchMedia("(prefers-color-scheme: dark)").matches))
           document.documentElement.classList.add("dark");
       } catch (e) {}
     </script>
@@ -62,7 +63,7 @@
               <img src="jeremiah.jpg" alt="Jeremiah Macailao" width="56" height="56" />
               <div>
                 <strong>Jeremiah Macailao</strong>
-                <span>Freelance Web Developer &amp; IT Specialist</span>
+                <span>Available for freelance projects &amp; full-time roles</span>
               </div>
             </div>
             <h1>Websites and systems, built to keep running.</h1>
@@ -81,9 +82,9 @@
               <a href="#projects" class="link-arrow">View my projects <span>&rarr;</span></a>
             </div>
             <div class="stats">
-              <div><strong>15+</strong><span>Projects built</span></div>
-              <div><strong>7</strong><span>Live websites</span></div>
-              <div><strong>3</strong><span>Roles in healthcare IT</span></div>
+              <div><strong>5</strong><span>Live systems</span></div>
+              <div><strong>6</strong><span>Programming languages</span></div>
+              <div><strong>4</strong><span>Databases</span></div>
             </div>
           </div>
 
@@ -114,14 +115,14 @@
         <div class="container">
           <div class="section-head reveal">
             <div>
-              <p class="eyebrow"><span class="dot"></span>Projects &middot; 15+ built</p>
+              <p class="eyebrow"><span class="dot"></span>Projects &middot; 5 live systems</p>
               <h2>Selected work,<br /><span class="muted-head">built for real users.</span></h2>
             </div>
             <div class="section-note">
               <p>
-                Every project here solves a real problem for a school, a
-                hospital, a church or a business. Live sites open in a new
-                tab; the rest link to the code on GitHub.
+                Live systems used by a school, a hospital and racing clubs.
+                Filter by the database each one runs on, or search by name or
+                language. Every card opens the live site.
               </p>
             </div>
           </div>
@@ -155,7 +156,7 @@
               <h3>Have a project like one of these?</h3>
               <p>Tell me the problem you want to solve and I'll tell you how I would build it, with a fixed quote.</p>
             </div>
-            <a href="#contact" class="btn btn-yellow btn-lg">Let's talk <span>&rarr;</span></a>
+            <a href="#contact" class="btn btn-light btn-lg">Let's talk <span>&rarr;</span></a>
           </div>
         </div>
       </section>
@@ -320,7 +321,7 @@
                 <label>Your name
                   <input type="text" name="name" required autocomplete="name" />
                 </label>
-                <label>Business or school
+                <label>Business, school or company
                   <input type="text" name="business" autocomplete="organization" />
                 </label>
               </div>
@@ -334,6 +335,7 @@
                     <option>Custom web app or dashboard</option>
                     <option>Online store</option>
                     <option>Fixes, updates or hosting</option>
+                    <option>Job opportunity (full-time)</option>
                     <option>Something else</option>
                   </select>
                 </label>

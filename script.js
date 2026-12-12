@@ -3,157 +3,76 @@
    title       : project name
    kicker      : industry · type (small label above the title)
    description : one or two sentences about what it does
-   url         : live website (leave "" if there is none)
+   url         : live website
    repo        : link to the code on GitHub (optional)
-   stack       : languages and tools used
-   category    : "systems", "webapps" or "websites" (used by the filter tabs)
+   languages   : programming languages used
+   database    : databases used (the filter tabs search this)
    featured    : true shows it in the big cards at the top
    bg / accent : colors for the card's preview
    ========================================================= */
 const PROJECTS = [
   {
-    title: "AcadLink SIS & Grading",
-    kicker: "Education · School system",
+    title: "AvilonX Race Clocking",
+    kicker: "Sports & clubs · Clocking platform",
     description:
-      "Full school information system: enrollment, student and teacher accounts, payment plans, accounting, grading, and parent and student portals.",
-    url: "https://acadlink.wuaze.com/",
-    repo: "https://github.com/JMacailao/acadlink",
-    stack: ["PHP", "MySQL", "JavaScript"],
-    category: "systems",
+      "Pigeon race clocking for clubs: members, bird bonding with RFID tags and stickers, race entries, clocking by phone NFC or loft readers, and public results.",
+    url: "https://www.avilonx.site/",
+    repo: "https://github.com/JMacailao/Avilonx",
+    languages: ["PHP", "JavaScript", "Dart", "SQL", "C++ (ESP32)"],
+    database: ["MySQL / MariaDB", "Supabase (PostgreSQL)"],
     featured: true,
-    bg: "#0f2a4a",
+    bg: "#0b1f3a",
     accent: "#3b82f6",
   },
   {
-    title: "AvilonX Race Clocking",
-    kicker: "Sports clubs · Clocking platform",
-    description:
-      "Pigeon race clocking for clubs: members, RFID and NFC bird bonding, race entries, clocking and public results.",
-    url: "",
-    repo: "https://github.com/JMacailao/Avilonx",
-    stack: ["PHP", "Supabase", "Flutter"],
-    category: "systems",
-    featured: true,
-    bg: "#e8eefc",
-    accent: "#4f46e5",
-  },
-  {
-    title: "POS System",
-    kicker: "Retail · Point of sale",
-    description:
-      "Point of sale with products, stock, sales, expenses, users, audit log, sales charts and an Android app.",
-    url: "",
-    repo: "https://github.com/JMacailao/Point-Of-sale-",
-    stack: ["JavaScript", "Supabase", "Firebase"],
-    category: "systems",
-    featured: true,
-    bg: "#f6ece6",
-    accent: "#ea580c",
-  },
-  {
     title: "AcadLink Grading System",
-    kicker: "Education · Web app",
+    kicker: "Education · Grading system",
     description:
-      "College grading system with audit trail, backup and restore, and records in Firebase, Supabase or Google Sheets.",
-    url: "http://www.acadlink.online/",
+      "College grading system with audit trail, backup and restore, and records kept in Firebase, Supabase or Google Sheets. Installable on phones.",
+    url: "https://www.acadlink.online/",
     repo: "https://github.com/JMacailao/LunaGocoMedicalCenterGradingSystem",
-    stack: ["JavaScript", "Firebase", "Tailwind"],
-    category: "webapps",
-    bg: "#e6f0fb",
-    accent: "#2563eb",
-  },
-  {
-    title: "LGMC Deliveries Report",
-    kicker: "Healthcare · Reporting",
-    description:
-      "Hospital delivery report tool that reads ERP data from SQL Server through a Node.js server.",
-    url: "https://jmacailao.github.io/LGMC-Deleviries/",
-    repo: "https://github.com/JMacailao/LGMC-Deleviries",
-    stack: ["Node.js", "SQL Server"],
-    category: "webapps",
-    bg: "#e5f4ea",
-    accent: "#16a34a",
+    languages: ["JavaScript", "HTML", "CSS", "Google Apps Script"],
+    database: ["Firebase Firestore", "Supabase (PostgreSQL)", "Google Sheets"],
+    featured: true,
+    bg: "#e6eefb",
+    accent: "#1e40af",
   },
   {
     title: "IT Department Schedule Maker",
     kicker: "Healthcare · Internal tool",
     description:
       "Printable staff-by-date schedule for a hospital IT department, with logins and shared online data.",
-    url: "",
+    url: "https://itsched.vercel.app/",
     repo: "https://github.com/JMacailao/JeremiahScheduler",
-    stack: ["JavaScript", "Firebase"],
-    category: "webapps",
-    bg: "#eef2f6",
+    languages: ["JavaScript", "HTML", "CSS"],
+    database: ["Firebase Firestore"],
+    featured: true,
+    bg: "#eaf0f7",
     accent: "#0f766e",
   },
   {
-    title: "Campus Canteen POS",
-    kicker: "Food service · Point of sale",
+    title: "LGMC Deliveries Report",
+    kicker: "Healthcare · Reporting",
     description:
-      "Point of sale, inventory and student and staff credit system for a canteen, with barcode scanning and reports.",
-    url: "",
-    repo: "https://github.com/JMacailao/LunaGocoMedicalcenterCanteen",
-    stack: ["React", "Firebase", "Supabase"],
-    category: "systems",
-    bg: "#fdf3e1",
-    accent: "#d97706",
+      "Delivery report tool for a hospital, connected to its ERP database through a small local server.",
+    url: "https://jmacailao.github.io/LGMC-Deleviries/",
+    repo: "https://github.com/JMacailao/LGMC-Deleviries",
+    languages: ["JavaScript", "SQL (T-SQL)", "HTML", "CSS"],
+    database: ["Microsoft SQL Server"],
+    bg: "#e8f2ee",
+    accent: "#15803d",
   },
   {
     title: "AcadLink Website",
     kicker: "Education · Marketing site",
     description:
-      "Product website with light and dark mode, animations and an inquiry form.",
+      "Website for the AcadLink school platform with light and dark mode, animations and an inquiry form.",
     url: "https://www.acadlink.site/",
     repo: "https://github.com/JMacailao/ACADLINK_WEBSITE",
-    stack: ["HTML", "CSS", "JavaScript"],
-    category: "websites",
-    bg: "#101826",
-    accent: "#60a5fa",
-  },
-  {
-    title: "Trending.ph Storefront",
-    kicker: "E-commerce · Online store",
-    description: "Online store front with an admin dashboard for products.",
-    url: "https://trendingph.com/",
-    repo: "https://github.com/JMacailao/my-storefront",
-    stack: ["HTML", "JavaScript", "Firebase"],
-    category: "websites",
-    bg: "#fde8ec",
-    accent: "#e11d48",
-  },
-  {
-    title: "Church Certificate System",
-    kicker: "Churches · Records",
-    description:
-      "Dedication certificate registry for churches and pastors, with PDF and Word certificate export.",
-    url: "",
-    repo: "https://github.com/JMacailao/GMCWEB",
-    stack: ["JavaScript", "Firebase", "jsPDF"],
-    category: "webapps",
-    bg: "#f1ecfb",
-    accent: "#7c3aed",
-  },
-  {
-    title: "Civil Service Exam Reviewer",
-    kicker: "Education · Quiz app",
-    description: "Practice quiz to help people prepare for the Civil Service Exam.",
-    url: "https://jmacailao.github.io/CSE_Game/",
-    repo: "https://github.com/JMacailao/CSE_Game",
-    stack: ["HTML", "CSS", "JavaScript"],
-    category: "webapps",
-    bg: "#eaf6fb",
-    accent: "#0284c7",
-  },
-  {
-    title: "Facebook Page Monitoring",
-    kicker: "Social media · Monitoring",
-    description: "Tracks and monitors Facebook page activity.",
-    url: "https://pagemonitoringsystem.site.je/",
-    repo: "",
-    stack: ["Web App"],
-    category: "webapps",
-    bg: "#e7effd",
-    accent: "#1d4ed8",
+    languages: ["HTML", "CSS", "JavaScript"],
+    database: [],
+    bg: "#13315c",
+    accent: "#93c5fd",
   },
 ];
 
@@ -179,11 +98,13 @@ const STACK = [
   },
 ];
 
-const CATEGORIES = [
-  ["all", "All"],
-  ["systems", "Systems"],
-  ["webapps", "Web apps"],
-  ["websites", "Websites"],
+/* Filter tabs above the projects: label + text to look for in "database" */
+const DB_FILTERS = [
+  ["", "All"],
+  ["MySQL", "MySQL"],
+  ["PostgreSQL", "Supabase / PostgreSQL"],
+  ["Firebase", "Firebase"],
+  ["SQL Server", "SQL Server"],
 ];
 const MORE_LIMIT = 6;
 const CONTACT_EMAIL = "jeremiahmacailao110102@gmail.com";
@@ -215,7 +136,7 @@ function isDarkColor(hex) {
 /* Footer year */
 $("year").textContent = new Date().getFullYear();
 
-/* Theme toggle */
+/* Theme toggle (follows the device setting until the visitor picks one) */
 $("themeBtn").addEventListener("click", () => {
   const dark = document.documentElement.classList.toggle("dark");
   try {
@@ -277,12 +198,13 @@ function watchReveal(root = document) {
 }
 
 /* Projects */
-let activeCat = "all";
+let activeCat = "";
 let showAll = false;
 
 function visual(p, num, total) {
   const dark = isDarkColor(p.bg);
   const label = p.url ? "Live site" : "Code on GitHub";
+  // every project above has a live url; repo-only projects still work
   const address = p.url ? host(p.url) : host(p.repo) + "/" + p.repo.split("/").pop();
   return `
     <div class="p-visual" style="background:${p.bg};--accent:${p.accent}">
@@ -319,9 +241,9 @@ function featuredCard(p, i, total) {
         <p>${escapeHtml(p.description)}</p>
         ${
           big
-            ? `<div class="p-meta"><div class="p-stack">Stack<strong>${p.stack.map(escapeHtml).join(" · ")}</strong></div></div>
+            ? `<div class="p-meta p-meta-split"><div class="p-stack">Languages<strong>${p.languages.map(escapeHtml).join(" · ")}</strong></div>${p.database.length ? `<div class="p-stack">Database<strong>${p.database.map(escapeHtml).join(" · ")}</strong></div>` : ""}</div>
                <div class="p-actions">${links(p)}</div>`
-            : `<div class="p-meta"><span class="p-stack">${p.stack.map(escapeHtml).join(" · ")}</span>
+            : `<div class="p-meta"><span class="p-stack">${p.languages.slice(0, 3).map(escapeHtml).join(" · ")}${p.database.length ? "<br />" + escapeHtml(p.database[0]) : ""}</span>
                <a class="p-link" href="${p.url || p.repo}" target="_blank" rel="noopener">${p.url ? "Live site" : "Code"} &rarr;</a></div>`
         }
       </div>
@@ -337,20 +259,22 @@ function moreCard(p) {
         <p class="p-kicker">${escapeHtml(p.kicker)}</p>
         <h4>${escapeHtml(p.title)}</h4>
         <p>${escapeHtml(p.description)}</p>
-        <div class="p-meta"><span class="p-stack">${p.stack.map(escapeHtml).join(" · ")}</span><span class="round-link">&nearr;</span></div>
+        <div class="p-meta"><span class="p-stack">${p.languages.slice(0, 3).map(escapeHtml).join(" · ")}${p.database.length ? "<br />" + escapeHtml(p.database.join(" · ")) : ""}</span><span class="round-link">&nearr;</span></div>
       </div>
     </a>`;
 }
 
+const usesDb = (p, key) => !key || p.database.some((d) => d.includes(key));
+
 function matches(p, q) {
-  if (activeCat !== "all" && p.category !== activeCat) return false;
+  if (!usesDb(p, activeCat)) return false;
   if (!q) return true;
-  return [p.title, p.kicker, p.description, ...p.stack].join(" ").toLowerCase().includes(q);
+  return [p.title, p.kicker, p.description, ...p.languages, ...p.database].join(" ").toLowerCase().includes(q);
 }
 
 function renderTabs() {
-  $("filterTabs").innerHTML = CATEGORIES.map(([key, label]) => {
-    const n = key === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.category === key).length;
+  $("filterTabs").innerHTML = DB_FILTERS.map(([key, label]) => {
+    const n = PROJECTS.filter((p) => usesDb(p, key)).length;
     return `<button class="tab ${key === activeCat ? "active" : ""}" data-cat="${key}" role="tab" aria-selected="${key === activeCat}">${label} <span class="count">${n}</span></button>`;
   }).join("");
 }
