@@ -122,7 +122,7 @@
               <p>
                 Live systems used by a school, a hospital and racing clubs.
                 Filter by the database each one runs on, or search by name or
-                language. Every card opens the live site.
+                language. Public sites can be previewed right here; private systems are shown on request.
               </p>
             </div>
           </div>
@@ -379,8 +379,30 @@
       </div>
     </footer>
 
+    <!-- Project preview window -->
+    <div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="modal-box">
+        <div class="modal-bar">
+          <span class="modal-dots"><i></i><i></i><i></i></span>
+          <div class="modal-info">
+            <strong id="modalTitle"></strong>
+            <span class="modal-url" id="modalUrl"></span>
+          </div>
+          <div class="device-toggle" role="group" aria-label="Preview size">
+            <button class="device-btn active" type="button" data-device="desktop">Desktop</button>
+            <button class="device-btn" type="button" data-device="mobile">Mobile</button>
+          </div>
+          <button class="icon-btn modal-close" id="modalClose" type="button" aria-label="Close preview">&times;</button>
+        </div>
+        <div class="modal-stage" id="modalStage" data-device="desktop">
+          <iframe id="modalFrame" title="Website preview"></iframe>
+        </div>
+      </div>
+    </div>
+
     <button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
 
+    <script src="icons.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

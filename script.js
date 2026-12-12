@@ -8,6 +8,8 @@
    languages   : programming languages used
    database    : databases used (the filter tabs search this)
    featured    : true shows it in the big cards at the top
+   preview     : true lets visitors view the live site inside the page;
+                 leave it out for private systems (shows "Ask for a demo")
    bg / accent : colors for the card's preview
    ========================================================= */
 const PROJECTS = [
@@ -17,6 +19,7 @@ const PROJECTS = [
     description:
       "Pigeon race clocking for clubs: members, bird bonding with RFID tags and stickers, race entries, clocking by phone NFC or loft readers, and public results.",
     url: "https://www.avilonx.site/",
+    preview: true,
     repo: "https://github.com/JMacailao/Avilonx",
     languages: ["PHP", "JavaScript", "Dart", "SQL", "C++ (ESP32)"],
     database: ["MySQL / MariaDB", "Supabase (PostgreSQL)"],
@@ -68,6 +71,7 @@ const PROJECTS = [
     description:
       "Website for the AcadLink school platform with light and dark mode, animations and an inquiry form.",
     url: "https://www.acadlink.site/",
+    preview: true,
     repo: "https://github.com/JMacailao/ACADLINK_WEBSITE",
     languages: ["HTML", "CSS", "JavaScript"],
     database: [],
@@ -80,22 +84,10 @@ const PROJECTS = [
    EDIT YOUR TOOLS HERE
    ========================================================= */
 const STACK = [
-  {
-    group: "Frontend",
-    items: [["JS", "JavaScript"], ["H5", "HTML"], ["C3", "CSS"], ["Re", "React"], ["Tw", "Tailwind"], ["B", "Bootstrap"]],
-  },
-  {
-    group: "Backend & Data",
-    items: [["php", "PHP"], ["No", "Node.js"], ["Ex", "Express"], [".N", "ASP.NET Core"], ["</>", "REST API"], ["My", "MySQL"], ["SQL", "SQL Server"], ["Pg", "PostgreSQL"], ["Su", "Supabase"], ["Fb", "Firebase"]],
-  },
-  {
-    group: "Mobile",
-    items: [["Fl", "Flutter"], ["Ca", "Capacitor"]],
-  },
-  {
-    group: "Tools & AI",
-    items: [["Git", "Git"], ["GH", "GitHub"], ["Ve", "Vercel"], ["X", "XAMPP"], ["AC", "AutoCAD"], ["Cl", "Claude"], ["AI", "ChatGPT"], ["Ge", "Gemini"]],
-  },
+  { group: "Frontend", items: ["JavaScript", "HTML", "CSS", "React", "Tailwind CSS", "Bootstrap"] },
+  { group: "Backend & Data", items: ["PHP", "Node.js", "Express", "ASP.NET Core", "REST API", "MySQL", "SQL Server", "PostgreSQL", "Supabase", "Firebase"] },
+  { group: "Mobile", items: ["Flutter", "Dart", "Capacitor"] },
+  { group: "Tools & AI", items: ["Git", "GitHub", "Vercel", "XAMPP", "AutoCAD", "Claude", "ChatGPT", "Gemini"] },
 ];
 
 /* Filter tabs above the projects: label + text to look for in "database" */
@@ -201,39 +193,42 @@ function watchReveal(root = document) {
 let activeCat = "";
 let showAll = false;
 
+/* Live, scaled-down preview of the site inside the card.
+   The drawn mock-up sits underneath and shows while the site loads. */
 function visual(p, num, total) {
   const dark = isDarkColor(p.bg);
-  const label = p.url ? "Live site" : "Code on GitHub";
-  // every project above has a live url; repo-only projects still work
-  const address = p.url ? host(p.url) : host(p.repo) + "/" + p.repo.split("/").pop();
+  const address = host(p.url);
   return `
     <div class="p-visual" style="background:${p.bg};--accent:${p.accent}">
-      <span class="p-badge">${label}</span>
+      <span class="p-badge">${p.preview ? "Live preview" : "Private system"}</span>
       ${num ? `<span class="p-num" style="color:${dark ? "#fff" : "#141414"}">${String(num).padStart(2, "0")} / ${String(total).padStart(2, "0")}</span>` : ""}
       <div class="browser">
-        <div class="browser-bar"><i></i><i></i><i></i><span>${escapeHtml(address)}</span></div>
-        <div class="mock">
-          <div class="mock-nav"><span class="mock-logo" style="color:${p.accent}">${escapeHtml(p.title.split(" ")[0])}</span><span class="mock-links"><i></i><i></i><i></i></span></div>
-          <div class="mock-title">${escapeHtml(p.title)}</div>
-          <div class="mock-line" style="width:80%"></div>
-          <div class="mock-line" style="width:55%"></div>
-          <div class="mock-cards"><div></div><div></div><div></div></div>
+        <div class="browser-bar"><i></i><i></i><i></i><span>${p.preview ? escapeHtml(address) : "Private &middot; demo on request"}</span></div>
+        <div class="thumb">
+          <div class="mock">
+            <div class="mock-nav"><span class="mock-logo" style="color:${p.accent}">${escapeHtml(p.title.split(" ")[0])}</span><span class="mock-links"><i></i><i></i><i></i></span></div>
+            <div class="mock-title">${escapeHtml(p.title)}</div>
+            <div class="mock-line" style="width:80%"></div>
+            <div class="mock-line" style="width:55%"></div>
+            <div class="mock-cards"><div></div><div></div><div></div></div>
+          </div>
+          ${p.preview ? `<iframe src="${p.url}" title="Preview of ${escapeHtml(p.title)}" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe>` : ""}
         </div>
       </div>
+      ${p.preview ? `<span class="p-zoom">Click to preview</span>` : ""}
     </div>`;
 }
 
-function links(p) {
-  const out = [];
-  if (p.url) out.push(`<a class="btn btn-dark" href="${p.url}" target="_blank" rel="noopener">Live site &nearr;</a>`);
-  if (p.repo) out.push(`<a class="btn btn-ghost" href="${p.repo}" target="_blank" rel="noopener">View code &nearr;</a>`);
-  return out.join("");
-}
+const previewBtn = (p) =>
+  p.preview
+    ? `<button class="btn btn-dark" type="button" data-preview="${PROJECTS.indexOf(p)}">Preview site</button>`
+    : `<a class="btn btn-ghost" href="#contact">Ask for a demo</a>`;
+const previewAttr = (p) => (p.preview ? `data-preview="${PROJECTS.indexOf(p)}"` : "");
 
 function featuredCard(p, i, total) {
   const big = i === 0;
   return `
-    <article class="p-card ${big ? "" : "small"} reveal">
+    <article class="p-card ${big ? "" : "small"} ${p.preview ? "" : "private"} reveal" ${previewAttr(p)}>
       ${visual(p, i + 1, total)}
       <div class="p-body">
         <p class="p-kicker">${escapeHtml(p.kicker)}</p>
@@ -242,27 +237,95 @@ function featuredCard(p, i, total) {
         ${
           big
             ? `<div class="p-meta p-meta-split"><div class="p-stack">Languages<strong>${p.languages.map(escapeHtml).join(" · ")}</strong></div>${p.database.length ? `<div class="p-stack">Database<strong>${p.database.map(escapeHtml).join(" · ")}</strong></div>` : ""}</div>
-               <div class="p-actions">${links(p)}</div>`
+               <div class="p-actions">${previewBtn(p)}</div>`
             : `<div class="p-meta"><span class="p-stack">${p.languages.slice(0, 3).map(escapeHtml).join(" · ")}${p.database.length ? "<br />" + escapeHtml(p.database[0]) : ""}</span>
-               <a class="p-link" href="${p.url || p.repo}" target="_blank" rel="noopener">${p.url ? "Live site" : "Code"} &rarr;</a></div>`
+               ${p.preview ? `<span class="p-link">Preview &rarr;</span>` : `<a class="p-link" href="#contact">Ask for a demo &rarr;</a>`}</div>`
         }
       </div>
     </article>`;
 }
 
 function moreCard(p) {
-  const href = p.url || p.repo;
   return `
-    <a class="m-card reveal" href="${href}" target="_blank" rel="noopener">
+    <article class="m-card ${p.preview ? "" : "private"} reveal" ${p.preview ? `${previewAttr(p)} tabindex="0" role="button" aria-label="Preview ${escapeHtml(p.title)}"` : ""}>
       ${visual(p)}
       <div class="p-body">
         <p class="p-kicker">${escapeHtml(p.kicker)}</p>
         <h4>${escapeHtml(p.title)}</h4>
         <p>${escapeHtml(p.description)}</p>
-        <div class="p-meta"><span class="p-stack">${p.languages.slice(0, 3).map(escapeHtml).join(" · ")}${p.database.length ? "<br />" + escapeHtml(p.database.join(" · ")) : ""}</span><span class="round-link">&nearr;</span></div>
+        <div class="p-meta"><span class="p-stack">${p.languages.slice(0, 3).map(escapeHtml).join(" · ")}${p.database.length ? "<br />" + escapeHtml(p.database.join(" · ")) : ""}</span>${p.preview ? `<span class="round-link">&#9655;</span>` : `<a class="p-link" href="#contact">Ask for a demo &rarr;</a>`}</div>
       </div>
-    </a>`;
+    </article>`;
 }
+
+/* Fit each 1280px-wide site preview into its card */
+const DESKTOP_WIDTH = 1280;
+const thumbSizer =
+  "ResizeObserver" in window
+    ? new ResizeObserver((entries) =>
+        entries.forEach((e) => {
+          const scale = e.contentRect.width / DESKTOP_WIDTH;
+          e.target.style.setProperty("--scale", scale);
+          e.target.style.setProperty("--frame-h", e.contentRect.height / scale + "px");
+        }),
+      )
+    : null;
+function sizeThumbs() {
+  document.querySelectorAll(".thumb").forEach((t) => thumbSizer && thumbSizer.observe(t));
+}
+
+/* Preview window: shows the site inside this page instead of opening it */
+const modal = $("previewModal");
+const modalFrame = $("modalFrame");
+let lastFocus = null;
+
+function openPreview(index) {
+  const p = PROJECTS[index];
+  if (!p || !p.preview) return;
+  lastFocus = document.activeElement;
+  $("modalTitle").textContent = p.title;
+  $("modalUrl").textContent = host(p.url);
+  modalFrame.src = p.url;
+  setDevice("desktop");
+  modal.hidden = false;
+  document.body.classList.add("no-scroll");
+  $("modalClose").focus();
+}
+
+function closePreview() {
+  modal.hidden = true;
+  modalFrame.src = "about:blank";
+  document.body.classList.remove("no-scroll");
+  if (lastFocus) lastFocus.focus();
+}
+
+function setDevice(device) {
+  $("modalStage").dataset.device = device;
+  document.querySelectorAll("[data-device]").forEach((b) => {
+    if (b.tagName === "BUTTON") b.classList.toggle("active", b.dataset.device === device);
+  });
+}
+
+$("projects").addEventListener("click", (e) => {
+  const target = e.target.closest("[data-preview]");
+  if (target) openPreview(Number(target.dataset.preview));
+});
+$("projects").addEventListener("keydown", (e) => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches(".m-card")) {
+    e.preventDefault();
+    openPreview(Number(e.target.dataset.preview));
+  }
+});
+$("modalClose").addEventListener("click", closePreview);
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) closePreview();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !modal.hidden) closePreview();
+});
+document.querySelectorAll(".device-btn").forEach((b) =>
+  b.addEventListener("click", () => setDevice(b.dataset.device)),
+);
 
 const usesDb = (p, key) => !key || p.database.some((d) => d.includes(key));
 
@@ -302,6 +365,7 @@ function renderProjects() {
 
   $("emptyMsg").hidden = list.length > 0;
   watchReveal($("projects"));
+  sizeThumbs();
 }
 
 $("filterTabs").addEventListener("click", (e) => {
@@ -323,7 +387,13 @@ $("stackList").innerHTML = STACK.map(
   <div class="stack-row reveal">
     <div><h3>${escapeHtml(row.group)}</h3><small>${row.items.length} tools</small></div>
     <div class="chips">${row.items
-      .map(([abbr, name]) => `<span class="chip"><b>${escapeHtml(abbr)}</b>${escapeHtml(name)}</span>`)
+      .map((name) => {
+        const icon = ICONS[name];
+        const logo = icon
+          ? `<svg viewBox="0 0 24 24" aria-hidden="true" style="--brand:${icon.hex}"><path d="${icon.path}"/></svg>`
+          : "";
+        return `<span class="chip"><b>${logo}</b>${escapeHtml(name)}</span>`;
+      })
       .join("")}</div>
   </div>`,
 ).join("");
